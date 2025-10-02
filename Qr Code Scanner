@@ -1,0 +1,48 @@
+import { useState } from "react";
+import { QrReader } from "react-qr-reader";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+
+export default function QRCodeScannerApp() {
+  const [data, setData] = useState("No result yet");
+  const [scanning, setScanning] = useState(false);
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-100 p-6">
+      <Card className="w-full max-w-md shadow-xl rounded-2xl">
+        <CardContent className="p-6 flex flex-col items-center">
+          <h1 className="text-2xl font-bold mb-6">📷 QR Code Scanner</h1>
+
+          {scanning ? (
+            <div className="w-full h-72 mb-4">
+              <QrReader
+                constraints={{ facingMode: "environment" }}
+                onResult={(result, error) => {
+                  if (!!result) {
+                    setData(result?.text);
+                    setScanning(false);
+                  }
+                  if (!!error) {
+                    console.log(error);
+                  }
+                }}
+                style={{ width: "100%", height: "100%" }}
+              />
+            </div>
+          ) : (
+            <p className="mb-4 text-center">Result: <span className="font-mono">{data}</span></p>
+          )}
+
+          <div className="flex gap-4">
+            <Button onClick={() => setScanning(true)} disabled={scanning}>
+              Start Scan
+            </Button>
+            <Button onClick={() => setScanning(false)} variant="destructive">
+              Stop Scan
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
